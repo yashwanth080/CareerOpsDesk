@@ -55,7 +55,7 @@ CareerOpsDesk/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/yashwanth080/CareerOpsDesk.git
 cd CareerOpsDesk
 ```
 
@@ -74,6 +74,8 @@ Create a `.env` file inside the server folder.
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
+
+Use your own MongoDB connection string. Never upload your actual `.env` file to GitHub.
 
 ### 4. Start the backend
 
@@ -117,9 +119,33 @@ Frontend runs at:
 
 MongoDB Atlas is used to store job application details.
 
-## AI Development Experience
+## AI Development Experience – Frigga CodeZero
 
-Frigga CodeZero was used during development for architecture review and final project review. Its suggestions were reviewed against the actual project code, and changes were verified independently.
+Frigga CodeZero was used as an AI development assistant during the project.
+
+The following activities were performed:
+
+### 1. Project Architecture Review
+- Reviewed the initial MERN project architecture.
+- Examined the frontend and backend project structure.
+- Used suggestions to guide project organization.
+
+### 2. Pull Request / Code Review
+- Used the CodeZero PR Reviewer to review project code.
+- Examined the suggestions and compared them with the actual implementation.
+- Independently tested application functionality.
+
+### 3. Security Review
+- Used the CodeZero Security Reviewer to identify potential security concerns.
+- Reviewed environment variable handling and repository security.
+- Independently verified that the actual `.env` file was excluded from GitHub.
+
+### 4. Final Project Review
+- Used CodeZero for a final project review.
+- Reviewed the reported issues and improvement suggestions.
+- Verified relevant findings against the project files.
+
+CodeZero suggestions were reviewed and checked against the actual project implementation.
 
 ## Future Improvements
 
@@ -128,9 +154,12 @@ Frigga CodeZero was used during development for architecture review and final pr
 - Application analytics.
 - Deployment to a cloud platform.
 
-## Author
-
-CareerOpsDesk – MERN Stack Project
 ## Application Screenshot
 
 ![CareerOpsDesk Dashboard](client/public/Screenshot%202026-12-12%20143552.png)
+
+## Author
+
+CareerOpsDesk – MERN Stack Project
+
+GitHub Repository: https://github.com/yashwanth080/CareerOpsDesk
