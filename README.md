@@ -131,3 +131,6 @@ Frigga CodeZero was used during development for architecture review and final pr
 ## Author
 
 CareerOpsDesk – MERN Stack Project
+## Application Screenshot
+
+![CareerOpsDesk Dashboard](client/public/dashboard.png)
