@@ -11,9 +11,21 @@ require('dotenv').config();
 
 const app = express();
 
+// Allow local and deployed frontend
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://careeropsdesk-frontend.onrender.com'
+];
+
 app.use(cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"]
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
 }));
 
 app.use(express.json());
@@ -26,6 +38,7 @@ mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB Connected Successfully!'))
     .catch((error) => console.log('MongoDB Connection Error:', error));
 
+// Backend health check
 app.get('/', (req, res) => {
     res.send('CareerOpsDesk Backend is Running!');
 });
