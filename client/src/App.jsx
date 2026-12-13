@@ -12,6 +12,7 @@ function App() {
   const [editApplication, setEditApplication] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [activePage, setActivePage] = useState("Dashboard");
 
   const fetchApplications = async () => {
     try {
@@ -77,45 +78,78 @@ function App() {
     <div className="app">
       <aside className="sidebar">
         <h2>CareerOpsDesk</h2>
+
         <p className="menu-title">WORKSPACE</p>
-        <p className="active">▦ Dashboard</p>
-        <p>▤ Applications</p>
-        <p onClick={handleAdd}>＋ Add Application</p>
+
+        <button
+          className={activePage === "Dashboard" ? "active" : ""}
+          onClick={() => setActivePage("Dashboard")}
+        >
+          ▦ Dashboard
+        </button>
+
+        <button
+          className={activePage === "Applications" ? "active" : ""}
+          onClick={() => setActivePage("Applications")}
+        >
+          ▤ Applications
+        </button>
+
+        <button onClick={handleAdd}>
+          ＋ Add Application
+        </button>
       </aside>
 
       <main className="main">
         <header>
           <div>
-            <h1>Dashboard</h1>
-            <p>Track your career journey in one place.</p>
+            <h1>{activePage}</h1>
+            <p>
+              {activePage === "Dashboard"
+                ? "Track your career journey in one place."
+                : "View and manage all your job applications."}
+            </p>
           </div>
+
           <button onClick={handleAdd}>+ Add Application</button>
         </header>
 
-        <section className="stats">
-          <div className="stat-card">
-            <p>Total Applications</p>
-            <h2>{applications.length}</h2>
-          </div>
+        {activePage === "Dashboard" && (
+          <section className="stats">
+            <div className="stat-card">
+              <p>Total Applications</p>
+              <h2>{applications.length}</h2>
+            </div>
 
-          <div className="stat-card">
-            <p>Interviews</p>
-            <h2>{applications.filter(a => a.status === "Interview").length}</h2>
-          </div>
+            <div className="stat-card">
+              <p>Interviews</p>
+              <h2>
+                {applications.filter(a => a.status === "Interview").length}
+              </h2>
+            </div>
 
-          <div className="stat-card">
-            <p>Offers</p>
-            <h2>{applications.filter(a => a.status === "Offer").length}</h2>
-          </div>
+            <div className="stat-card">
+              <p>Offers</p>
+              <h2>
+                {applications.filter(a => a.status === "Offer").length}
+              </h2>
+            </div>
 
-          <div className="stat-card">
-            <p>Applied</p>
-            <h2>{applications.filter(a => a.status === "Applied").length}</h2>
-          </div>
-        </section>
+            <div className="stat-card">
+              <p>Applied</p>
+              <h2>
+                {applications.filter(a => a.status === "Applied").length}
+              </h2>
+            </div>
+          </section>
+        )}
 
         <section className="applications">
-          <h2>Recent Applications</h2>
+          <h2>
+            {activePage === "Dashboard"
+              ? "Recent Applications"
+              : "All Applications"}
+          </h2>
 
           <div className="search-filter">
             <input
@@ -142,10 +176,8 @@ function App() {
             <p>Loading applications...</p>
           ) : error ? (
             <p>{error}</p>
-          ) : applications.length === 0 ? (
-            <p>No applications found. Add your first application!</p>
           ) : filteredApplications.length === 0 ? (
-            <p>No matching applications found.</p>
+            <p>No applications found. Add your first application!</p>
           ) : (
             <table>
               <thead>
@@ -173,15 +205,24 @@ function App() {
                         : "-"}
                     </td>
                     <td>
-                      <span className={`status-badge ${(app.status || "Applied").toLowerCase()}`}>
+                      <span
+                        className={`status-badge ${(app.status || "Applied").toLowerCase()}`}
+                      >
                         {app.status}
                       </span>
                     </td>
                     <td>
-                      <button className="edit-btn" onClick={() => handleEdit(app)}>
+                      <button
+                        className="edit-btn"
+                        onClick={() => handleEdit(app)}
+                      >
                         Edit
                       </button>
-                      <button className="delete-btn" onClick={() => handleDelete(app._id)}>
+
+                      <button
+                        className="delete-btn"
+                        onClick={() => handleDelete(app._id)}
+                      >
                         Delete
                       </button>
                     </td>
